@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-oPYRHmUDDAw4WxLtTNF7Vlx8BUtQabhadM2Pe1b4/Ro='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-LTstaYvWZjhcoMH2NX8aWcxFa+IvwBlIwn3CFJzr4AA='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>兆豐產物 資訊公開資料查詢</title>
 <style>
@@ -59,7 +59,7 @@ th:first-child{background:var(--pri2)}
 .dock{box-shadow:0 -6px 20px rgba(20,30,60,.08)}
 @media (max-width:520px){.chips{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.dock .in{gap:8px}.dock .row{flex:1;flex-wrap:nowrap}.dock .btn{flex:1}.msg{max-width:30%}}
 @media print{.tabs,.dock,.chips,.opts,.row,.ov{display:none!important}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;z-index:60;display:flex;gap:8px;align-items:center;max-width:92vw}.toast a{color:inherit;text-decoration:underline;word-break:break-all}.toast button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;z-index:60;display:flex;gap:8px;align-items:center;max-width:92vw}.toast a{color:inherit;text-decoration:underline;word-break:break-all}.toast button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
 </style></head><body>
 <div class="wrap">
 <h1>兆豐產物保險　資訊公開資料查詢</h1>
@@ -209,8 +209,8 @@ function ovList(){return[["市場占有率",OV.share.toFixed(2)+"%",""],["保費
 ovList().forEach(([a,v,s])=>{const d=el("div","kpi");d.append(el("div","kl",a),el("div","kv",v),el("div","ks",s));$("kpi").append(d)});
 function ovWord(){const w=[5000,4638],r=ovList().map(a=>tr([tc(a[0],w[0]),tc(a[1]+(a[2]&&a[2].endsWith("元")?"（"+a[2]+"）":""),w[1],{al:"right"})]));
 return para("114年度整體概況",{st:"Heading1",b:1,s:28,c:"1F3864",keep:1,bf:60})+tbl(w,[tr([tc("項目",w[0],{sh:"1F3864",c:"FFFFFF",b:1}),tc("數值",w[1],{sh:"1F3864",c:"FFFFFF",b:1,al:"right"})],1),...r])+para("資料來源：產險業務概況表（RPT-07010801）",{s:16,c:"6B7488",bf:60,af:160})}
-function ovSheet(){const A=[["項目","數值","說明"],["市場占有率(%)",OV.share,""],["保費收入（含再保）",OV.prem,"元"],["自留保費",OV.ret,"元"],["自留比率",OV.ret/OV.prem,"自留保費 ÷ 保費收入"],["保險賠款（含再保）",OV.claim,"元"],["自留賠款",OV.rclaim,"元"],["再保費支出",OV.reins,"元"]];
-const s=XLSX.utils.aoa_to_sheet(A);for(let r=1;r<A.length;r++){const c=s[XLSX.utils.encode_cell({r,c:1})];c.z=r===1?"0.00":r===4?"0.0%":"#,##0"}
+function ovSheet(){const A=[["項目","數值","說明"],["市場占有率",P100(OV.share),""],["保費收入（含再保）",OV.prem,"元"],["自留保費",OV.ret,"元"],["自留比率",OV.ret/OV.prem,"自留保費 ÷ 保費收入"],["保險賠款（含再保）",OV.claim,"元"],["自留賠款",OV.rclaim,"元"],["再保費支出",OV.reins,"元"]];
+const s=XLSX.utils.aoa_to_sheet(A);for(let r=1;r<A.length;r++){const c=s[XLSX.utils.encode_cell({r,c:1})];c.z=r===1?"0.00%":r===4?"0.0%":"#,##0"}
 if(opt.f)s["B5"].f="B4/B3";s["!cols"]=[{wch:24},{wch:20},{wch:24}];return s}
 $("q").oninput=chipsRender;
 $("all").onclick=()=>{DATA.forEach((_,i)=>sel.add(i));render()};
@@ -250,13 +250,13 @@ return z.generateAsync({type:"blob"})}
 let dls=null;
 $("dl").onclick=async()=>{if(!dls){alert("目前環境不支援下載，請用 Claude 內開啟此頁面。");return}
 const b=$("dl");b.disabled=true;b.textContent="產生中…";
-try{await dls.save({filename:"兆豐產物_各險別資料.docx",data:await makeDocx()})}catch(e){if(!e||e.code!=="declined")alert("下載未完成："+((e&&e.message)||e))}
+try{await dls.save({filename:fname(selNames(),"docx"),data:await makeDocx()})}catch(e){if(!e||e.code!=="declined")alert("下載未完成："+((e&&e.message)||e))}
 b.textContent="下載 Word";b.disabled=false}
 const MIME="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
 const ALLR=GROUPS.flatMap(g=>g.rows),cfg={m:new Set(["NEW"]),t:new Set()};
 async function makeXlsx(){const Y=ys(),S=[...sel].sort((a,b)=>a-b),A=[["險別","項目",...Y.map(y=>YEARS[y]+"年度"),"單位"]],K=[null];
-const FM=[];S.forEach(i=>{const d=DATA[i];let pr=-1,rt=-1;rowsFor(d,Y).forEach(r=>{const n=A.length;if(r[1]===3)pr=n;if(r[1]===4)rt=n;if(r[1]==="NEW"&&pr>=0&&rt>=0)FM.push([n,pr,rt]);A.push([d[0],r[0],...Y.map(y=>val(d,r[1],y)),r[2]==="n"?"元":"%"]);K.push(r[2])})});
-const ws=XLSX.utils.aoa_to_sheet(A),Z={n:"#,##0;-#,##0;0",p:"0.0%",o:"0.00"};
+const FM=[];S.forEach(i=>{const d=DATA[i];let pr=-1,rt=-1;rowsFor(d,Y).forEach(r=>{const n=A.length;if(r[1]===3)pr=n;if(r[1]===4)rt=n;if(r[1]==="NEW"&&pr>=0&&rt>=0)FM.push([n,pr,rt]);A.push([d[0],r[0],...Y.map(y=>{const v=val(d,r[1],y);return v!=null&&r[2]==="o"?P100(v):v}),r[2]==="n"?"元":"%"]);K.push(r[2])})});
+const ws=XLSX.utils.aoa_to_sheet(A),Z={n:"#,##0;-#,##0;0",p:"0.0%",o:"0.00%"};
 if(opt.f)FM.forEach(([n,pr,rt])=>Y.forEach((_,j)=>{const L=XLSX.utils.encode_col(2+j),c=ws[XLSX.utils.encode_cell({r:n,c:2+j})];if(c&&typeof c.v==="number")c.f="IF("+L+(pr+1)+"=0,0,"+L+(rt+1)+"/"+L+(pr+1)+")"}));
 for(let r=1;r<A.length;r++)Y.forEach((_,j)=>{const c=ws[XLSX.utils.encode_cell({r,c:2+j})];if(c&&typeof c.v==="number")c.z=Z[K[r]]});
 ws["!cols"]=[{wch:30},{wch:30},...Y.map(()=>({wch:18})),{wch:6}];ws["!autofilter"]={ref:XLSX.utils.encode_range({s:{r:0,c:0},e:{r:A.length-1,c:Y.length+2}})};
@@ -264,7 +264,7 @@ const O=[["險別",...Y.map(y=>YEARS[y]+"年度")]];S.filter(i=>opt.z||Y.some(y=
 const w2=XLSX.utils.aoa_to_sheet(O);for(let r=1;r<O.length;r++)Y.forEach((_,j)=>{const c=w2[XLSX.utils.encode_cell({r,c:1+j})];if(c&&typeof c.v==="number")c.z="0.0%"});w2["!cols"]=[{wch:30},...Y.map(()=>({wch:12}))];
 const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"各險別資料");XLSX.utils.book_append_sheet(wb,w2,"自留比率總覽");
 const CT=[...cfg.t].sort((a,b)=>a-b),CM=ALLR.filter(r=>cfg.m.has(r[1])),Yc=[...Y].reverse(),blocks=[];
-if(CM.length&&CT.length&&Yc.length){const G=[];CM.forEach(r=>{const top=G.length;G.push([r[0]+"（"+(r[2]==="n"?"元":"%")+"）"]);G.push(["險別",...Yc.map(y=>YEARS[y]+"年")]);CT.forEach(i=>G.push([DATA[i][0],...Yc.map(y=>val(DATA[i],r[1],y))]));
+if(CM.length&&CT.length&&Yc.length){const G=[];CM.forEach(r=>{const top=G.length;G.push([r[0]+"（"+(r[2]==="n"?"元":"%")+"）"]);G.push(["險別",...Yc.map(y=>YEARS[y]+"年")]);CT.forEach(i=>G.push([DATA[i][0],...Yc.map(y=>{const v=val(DATA[i],r[1],y);return v!=null&&r[2]==="o"?P100(v):v})]));
 blocks.push({r,top,n:CT.length});const pad=Math.max(0,CT.length+3<22?22-CT.length-3:0)+1;for(let k=0;k<pad;k++)G.push([])});
 const wg=XLSX.utils.aoa_to_sheet(G);blocks.forEach(b=>{for(let k=0;k<b.n;k++)Yc.forEach((_,j)=>{const c=wg[XLSX.utils.encode_cell({r:b.top+2+k,c:1+j})];if(c&&typeof c.v==="number")c.z=Z[b.r[2]]})});
 wg["!cols"]=[{wch:30},...Yc.map(()=>({wch:16}))];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
@@ -272,7 +272,7 @@ XLSX.utils.book_append_sheet(wb,ovSheet(),"114年度整體概況");const arr=awa
 return blocks.length?await addCharts(arr,blocks,Yc.length,CT):new Blob([arr],{type:MIME})}
 async function addCharts(arr,blocks,ny,CT){const z=await JSZip.loadAsync(arr),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R="http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 NS='xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+R+'"',SN="'圖表資料'!",
-PAL=["1F77B4","FF7F0E","2CA02C","D62728","9467BD","8C564B","E377C2","7F7F7F","BCBD22","17BECF"],FMT={n:"#,##0",p:"0%",o:"0.00"};
+PAL=["1F77B4","FF7F0E","2CA02C","D62728","9467BD","8C564B","E377C2","7F7F7F","BCBD22","17BECF"],FMT={n:"#,##0",p:"0.0%",o:"0.00%",m:"0.00"};
 const RL=(items)=>H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([id,ty,t])=>'<Relationship Id="'+id+'" Type="'+R+'/'+ty+'" Target="'+t+'"/>').join("")+'</Relationships>';
 let anchors="",dr=[],ct="";
 blocks.forEach((b,k)=>{const LC="BCDEFG"[(b.ny||ny)-1];const hdr=b.top+2,ser=CT.map((ti,t)=>{const rw=b.top+3+t,col=PAL[t%10];
@@ -300,7 +300,7 @@ tb.append(b1,b2);bd.append(h,tb,tg,el("div","note","提醒：「總計」金額�
 const ft=el("div","ft"),cc=el("button","btn","取消"),ok=el("button","btn pri","下載 Excel");cc.onclick=()=>ov.remove();ok.onclick=()=>{ov.remove();doX()};ft.append(cc,ok);
 m.append(bd,ft);ov.append(m);ov.onclick=e=>{if(e.target===ov)ov.remove()};m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");const esc=e=>{if(e.key==="Escape"){ov.remove();document.removeEventListener("keydown",esc)}};document.addEventListener("keydown",esc);document.body.append(ov);fill()}
 async function doX(){const b=$("dx");b.disabled=true;b.textContent="產生中…";
-try{await dls.save({filename:"兆豐產物_各險別資料.xlsx",data:await makeXlsx()})}catch(e){if(!e||e.code!=="declined")alert("下載未完成："+((e&&e.message)||e))}
+try{await dls.save({filename:fname(selNames(),"xlsx"),data:await makeXlsx()})}catch(e){if(!e||e.code!=="declined")alert("下載未完成："+((e&&e.message)||e))}
 b.textContent="下載 Excel";b.disabled=false}
 $("dx").onclick=()=>{if(!dls){alert("目前環境不支援下載，請用 Claude 內開啟此頁面。");return}openModal()};
 let curTab=1;
@@ -313,7 +313,13 @@ const Q3N=["保險收入變動率","淨值比率","資產報酬率","權益報�
 const Q3=Q3N.map((n,i)=>[n,i<2?"每季":"每年",i===0?0.73:i===1?46.84:null]);
 const fsel=new Set([3,5,8,10]),fopt={y:1,c:1};let finBuilt=0;
 const f2=v=>v==null?"—":v.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function fname(names,ext){const cl=names.map(n=>n.replace(/\(\d+\)$/,"").replace(/[\\\/:*?"<>|]/g,"")),out=[];let len=0;
+for(const n of cl){if(out.length&&len+n.length+1>60)break;out.push(n);len+=n.length+1}
+return"兆豐產物_"+out.join("_")+(out.length<cl.length?"等"+cl.length+"項":"")+"."+ext}
+const selNames=()=>[...sel].sort((a,b)=>a-b).map(i=>DATA[i][0]),finNames=()=>[...fsel].sort((a,b)=>a-b).map(i=>FI[i][0]),trNames=()=>[...tsel].sort((a,b)=>a-b).map(i=>T3[i][0]);
+const P100=v=>Math.round(v*1e4)/1e6;
 const NA="（年度更新，尚未公布）";
+const f2p=v=>v==null?"—":f2(v)+"%";
 function drawLine(title,cats,series,lf){lf=lf||f2;const W=640,Ht=300,L=62,R=16,T=14,B=30,w=el("div");w.style.marginBottom="18px";w.append(el("div","tname",title));
 const vals=[];series.forEach(s=>s.v.forEach(v=>{if(v!=null)vals.push(v)}));
 if(!vals.length){w.append(el("div","note","沒有資料"));return w}
@@ -349,34 +355,35 @@ const row=(a,w)=>tr(a.map((t,k)=>tc(t,w[k],{al:k?"right":null,c:String(t).starts
 let x=para("兆豐產物保險　財務概況",{st:"Title",s:40,b:1,c:"1F3864",af:60});
 x+=para("資料來源：金融監督管理委員會保險局「保險業公開資訊觀測站」　單位：%",{s:18,c:"6B7488",af:200});
 x+=para("一、財務業務指標（114年度及以前，IFRS）",H1);
-x+=idx.length?tbl(ws,[hd(["指標",...FY.map(y=>y+"年度")],ws),...idx.map(i=>row([FI[i][0],...FI[i][2].map(f2)],ws))]):para("（未選擇指標）",{s:18});
+x+=idx.length?tbl(ws,[hd(["指標",...FY.map(y=>y+"年度")],ws),...idx.map(i=>row([FI[i][0],...FI[i][2].map(f2p)],ws))]):para("（未選擇指標）",{s:18});
 x+=para("111年度權益趨近於0（淨值比率0.05%），「對權益比率」等指標數值極端，解讀時請留意。",{s:16,c:"6B7488",bf:60,af:120});
 const w3=[3400,3119,3119];x+=para("二、資本適足性",H1)+tbl(w3,[hd(["年度","資本適足率","淨值比率"],w3),...CAP.map(c=>row([c[0],c[1].toFixed(2)+"%",c[2].toFixed(2)+"%"],w3))]);
 x+=para("自115年起資本適足率由風險資本額制度（RBC）調整為新一代清償能力制度（TIS），115年數值與以前年度不宜直接比較。",{s:16,c:"6B7488",bf:60,af:120});
-const w4=[4800,2000,2838];x+=para("三、115年度第3季指標（新制 IFRS 17）",H1)+tbl(w4,[hd(["指標","申報頻率","115年度第3季"],w4),...Q3.map(q=>row([q[0],q[1],q[2]==null?"—":f2(q[2])],w4))]);
+const w4=[4800,2000,2838];x+=para("三、115年度第3季指標（新制 IFRS 17）",H1)+tbl(w4,[hd(["指標","申報頻率","115年度第3季"],w4),...Q3.map(q=>row([q[0],q[1],q[2]==null?"—":f2p(q[2])],w4))]);
 x+=para("每年申報之指標尚未公布，以「—」表示。",{s:16,c:"6B7488",bf:60});return x}
 async function makeFinXlsx(){const idx=[...fsel].sort((a,b)=>a-b),A=[["分類","指標",...FY.map(y=>y+"年度"),"單位"]];
-idx.forEach(i=>A.push([FI[i][1],FI[i][0],...FI[i][2],"%"]));
-const ws=XLSX.utils.aoa_to_sheet(A);for(let r=1;r<A.length;r++)for(let j=0;j<4;j++){const c=ws[XLSX.utils.encode_cell({r,c:2+j})];if(c)c.z="#,##0.00;-#,##0.00"}
+idx.forEach(i=>A.push([FI[i][1],FI[i][0],...FI[i][2].map(P100),"%"]));
+const ws=XLSX.utils.aoa_to_sheet(A);for(let r=1;r<A.length;r++)for(let j=0;j<4;j++){const c=ws[XLSX.utils.encode_cell({r,c:2+j})];if(c)c.z="0.00%"}
 ws["!cols"]=[{wch:14},{wch:26},...FY.map(()=>({wch:14})),{wch:6}];
-const B=[["資本適足性"],["年度","資本適足率(%)","淨值比率(%)"],...CAP,[],["115年度第3季（新制 IFRS 17）"],["指標","申報頻率","數值(%)"],...Q3.map(q=>[q[0],q[1],q[2]==null?NA:q[2]])];
-const w2=XLSX.utils.aoa_to_sheet(B);w2["!cols"]=[{wch:34},{wch:14},{wch:18}];
+const B=[["資本適足性"],["年度","資本適足率","淨值比率"],...CAP.map(c=>[c[0],P100(c[1]),P100(c[2])]),[],["115年度第3季（新制 IFRS 17）"],["指標","申報頻率","數值"],...Q3.map(q=>[q[0],q[1],q[2]==null?NA:P100(q[2])])];
+const w2=XLSX.utils.aoa_to_sheet(B);for(const k in w2){if(k[0]!=="!"&&w2[k].t==="n")w2[k].z="0.00%"}w2["!cols"]=[{wch:34},{wch:14},{wch:18}];
 const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"財務業務指標");XLSX.utils.book_append_sheet(wb,w2,"資本適足性與115年第3季");
 const blocks=[];
-if(fopt.c){const G=[],add=(name,cats,vals)=>{const top=G.length;G.push([name+"（%）"]);G.push(["",...cats]);G.push([name,...vals]);blocks.push({r:[name,"x","o"],top,n:1,ny:cats.length});for(let k=0;k<19;k++)G.push([])};
+if(fopt.c){const G=[],add=(name,cats,vals)=>{const top=G.length;G.push([name+"（%）"]);G.push(["",...cats]);G.push([name,...vals.map(P100)]);blocks.push({r:[name,"x","o"],top,n:1,ny:cats.length});for(let k=0;k<19;k++)G.push([])};
 const yc=FY.slice().reverse().slice(fopt.y?0:1).map(y=>y+"年");idx.forEach(i=>add(FI[i][0],yc,FI[i][2].slice().reverse().slice(fopt.y?0:1)));
 const ct=CAP.slice().reverse(),cs=ct.map(c=>c[0].replace("年度","年"));add("資本適足率",cs,ct.map(c=>c[1]));add("淨值比率",cs,ct.map(c=>c[2]));
-const wg=XLSX.utils.aoa_to_sheet(G);wg["!cols"]=[{wch:26},...cs.map(()=>({wch:14}))];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
+const wg=XLSX.utils.aoa_to_sheet(G);for(const k in wg){if(k[0]!=="!"&&wg[k].t==="n")wg[k].z="0.00%"}wg["!cols"]=[{wch:26},...cs.map(()=>({wch:14}))];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
 const arr=await XLSX.write(wb,{bookType:"xlsx",type:"array"});return blocks.length?await addCharts(arr,blocks,4,[0]):new Blob([arr],{type:MIME})}
 function fdl(id,label,file,make){$(id).onclick=async()=>{if(!dls){alert("目前環境不支援下載，請用 Claude 內開啟此頁面。");return}const b=$(id);b.disabled=true;b.textContent="產生中…";
-try{await dls.save({filename:file,data:await make()})}catch(e){if(!e||e.code!=="declined")alert("下載未完成："+((e&&e.message)||e))}b.textContent=label;b.disabled=false}}
-fdl("dl2","下載 Word","兆豐產物_財務概況.docx",makeDocx);fdl("dx2","下載 Excel","兆豐產物_財務概況.xlsx",makeFinXlsx);
+try{await dls.save({filename:typeof file==="function"?file():file,data:await make()})}catch(e){if(!e||e.code!=="declined")alert("下載未完成："+((e&&e.message)||e))}b.textContent=label;b.disabled=false}}
+fdl("dl2","下載 Word",()=>fname(finNames(),"docx"),makeDocx);fdl("dx2","下載 Excel",()=>fname(finNames(),"xlsx"),makeFinXlsx);
 
 const T3C=["112年度","113年度","114年度"];
 const T3=[["市場占有率","o",[3.07,3.17,3.03]],["保費收入（含再保）","n",[10550499462,11856894963,12225833565]],["自留保費","n",[5410093529,6082912542,6165284535]],["自留比率","p",null],["保險賠款（含再保）","n",[11544391169,4749303597,4670425655]],["自留賠款","n",[4433374858,3297738587,2955614604]],["再保費支出","n",[5140405933,5773982421,6060549030]]];
 T3[3][2]=T3[2][2].map((v,j)=>v/T3[1][2][j]);
 const tsel=new Set([0,1,2,3,4,5,6]),topt={d:1,c:1};let tview="b",tBuilt=0;
 const tv=i=>T3[i][2],tcv=i=>{const k=T3[i][1],v=T3[i][2];return k==="n"?v.map(x=>Math.round(x/1e8*100)/100):k==="p"?v.map(x=>Math.round(x*1000)/10):v};
+const tcx=i=>{const k=T3[i][1],v=T3[i][2];return k==="n"?v.map(x=>Math.round(x/1e8*100)/100):k==="p"?v.map(x=>Math.round(x*1e4)/1e4):v.map(P100)};
 const tf3=(v,k)=>k==="o"?v.toFixed(2)+"%":k==="p"?(v*100).toFixed(1)+"%":Math.round(v).toLocaleString("en-US");
 const sgn=(v,d,u)=>(v>0?"+":v<0?"-":"")+Math.abs(v).toFixed(d)+u;
 const t3chg=i=>{const k=T3[i][1],v=T3[i][2];return[1,2].map(j=>k==="n"?sgn((v[j]/v[j-1]-1)*100,1,"%"):k==="o"?sgn(v[j]-v[j-1],2," pp"):sgn((v[j]-v[j-1])*100,1," pp"))};
@@ -403,17 +410,17 @@ x+=para("同項目逐年比較",H1);
 x+=idx.length?tbl(w,[tr(hdr.map((t,k)=>tc(t,w[k],{sh:"1F3864",c:"FFFFFF",b:1,al:k?"right":null})),1),...idx.map(i=>{const k=T3[i][1],cs=[T3[i][0],...tv(i).map(v=>tf3(v,k)),...(d?t3chg(i):[])];return tr(cs.map((t,j)=>tc(t,w[j],{al:j?"right":null})))})]):para("（未選擇項目）",{s:18});
 x+=para(T3NOTE,{s:16,c:"6B7488",bf:60});return x}
 async function makeTrendXlsx(){const idx=[...tsel].sort((a,b)=>a-b),d=topt.d,A=[["項目","單位",...T3C,...(d?["113 vs 112","114 vs 113"]:[])]],pos={},L=["C","D","E"];
-idx.forEach(i=>{const k=T3[i][1],v=tv(i);pos[i]=A.length+1;A.push([T3[i][0],k==="n"?"元":"%",...(k==="p"?v.map(x=>x):v),...(d?[1,2].map(j=>k==="n"?v[j]/v[j-1]-1:k==="o"?v[j]-v[j-1]:(v[j]-v[j-1])*100):[])])});
+idx.forEach(i=>{const k=T3[i][1],v=tv(i);pos[i]=A.length+1;A.push([T3[i][0],k==="n"?"元":"%",...(k==="o"?v.map(P100):v),...(d?[1,2].map(j=>k==="n"?v[j]/v[j-1]-1:k==="o"?P100(v[j]-v[j-1]):v[j]-v[j-1]):[])])});
 const ws=XLSX.utils.aoa_to_sheet(A);
-idx.forEach(i=>{const k=T3[i][1],r=pos[i];[0,1,2].forEach(j=>{const c=ws[L[j]+r];if(c){c.z=k==="n"?"#,##0":k==="p"?"0.0%":"0.00";if(k==="p"&&pos[1]&&pos[2])c.f=L[j]+pos[2]+"/"+L[j]+pos[1]}});
-if(d)[["F","D","C"],["G","E","D"]].forEach(([o,b,a])=>{const c=ws[o+r];if(c){c.z=k==="n"?"+0.0%;-0.0%;0.0%":k==="o"?'+0.00" pp";-0.00" pp";0.00" pp"':'+0.0" pp";-0.0" pp";0.0" pp"';c.f=k==="n"?b+r+"/"+a+r+"-1":k==="o"?b+r+"-"+a+r:"("+b+r+"-"+a+r+")*100"}})});
+idx.forEach(i=>{const k=T3[i][1],r=pos[i];[0,1,2].forEach(j=>{const c=ws[L[j]+r];if(c){c.z=k==="n"?"#,##0":k==="p"?"0.0%":"0.00%";if(k==="p"&&pos[1]&&pos[2])c.f=L[j]+pos[2]+"/"+L[j]+pos[1]}});
+if(d)[["F","D","C"],["G","E","D"]].forEach(([o,b,a])=>{const c=ws[o+r];if(c){c.z=k==="n"?"+0.0%;-0.0%;0.0%":k==="o"?"+0.00%;-0.00%;0.00%":"+0.0%;-0.0%;0.0%";c.f=k==="n"?b+r+"/"+a+r+"-1":b+r+"-"+a+r}})});
 ws["!cols"]=[{wch:22},{wch:6},{wch:18},{wch:18},{wch:18},{wch:14},{wch:14}];
 const N=XLSX.utils.aoa_to_sheet([["資料說明"],["資料來源：產險業務概況表（RPT-07010801），兆豐產物，112–114 年度"],["三年數字與各險別表「總計」逐項核對一致"],[T3NOTE]]);N["!cols"]=[{wch:90}];
 const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"近三年業務概況");XLSX.utils.book_append_sheet(wb,N,"資料說明");
-const blocks=[];if(topt.c&&idx.length){const G=[];idx.forEach(i=>{const top=G.length;G.push([t3t(i)]);G.push(["",...T3C.map(c=>c.replace("年度","年"))]);G.push([t3t(i),...tcv(i)]);blocks.push({r:[t3t(i),"x","o"],top,n:1,ny:3});for(let k=0;k<19;k++)G.push([])});
-const wg=XLSX.utils.aoa_to_sheet(G);wg["!cols"]=[{wch:30},{wch:12},{wch:12},{wch:12}];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
+const blocks=[];if(topt.c&&idx.length){const G=[];idx.forEach(i=>{const top=G.length;G.push([t3t(i)]);G.push(["",...T3C.map(c=>c.replace("年度","年"))]);G.push([t3t(i),...tcx(i)]);blocks.push({r:[t3t(i),"x",T3[i][1]==="n"?"m":"o"],top,n:1,ny:3});for(let k=0;k<19;k++)G.push([])});
+const wg=XLSX.utils.aoa_to_sheet(G);blocks.forEach(b=>["B","C","D"].forEach(L=>{const c=wg[L+(b.top+3)];if(c)c.z=b.r[2]==="m"?"0.00":"0.00%"}));wg["!cols"]=[{wch:30},{wch:12},{wch:12},{wch:12}];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
 const arr=await XLSX.write(wb,{bookType:"xlsx",type:"array"});return blocks.length?await addCharts(arr,blocks,3,[0]):new Blob([arr],{type:MIME})}
-fdl("dl3","下載 Word","兆豐產物_近三年業務概況.docx",makeDocx);fdl("dx3","下載 Excel","兆豐產物_近三年業務概況.xlsx",makeTrendXlsx);
+fdl("dl3","下載 Word",()=>fname(trNames(),"docx"),makeDocx);fdl("dx3","下載 Excel",()=>fname(trNames(),"xlsx"),makeTrendXlsx);
 const HS={1:"business",2:"finance",3:"trend"};
 function setTab(n){curTab=n;[1,2,3].forEach(k=>{$("p"+k).hidden=n!==k;$("dock"+k).style.display=n===k?"":"none";$("t"+k).classList.toggle("on",n===k);$("t"+k).setAttribute("aria-selected",n===k)});if(n===2)fin();if(n===3)trend();if(location.hash!=="#"+HS[n])location.hash=HS[n];window.scrollTo(0,0)}
 $("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);
@@ -421,6 +428,6 @@ window.addEventListener("hashchange",()=>{const n=({"#finance":2,"#trend":3})[lo
 opts();render();setTab(({"#finance":2,"#trend":3})[location.hash]||1);
 (async()=>{if(typeof claude==="undefined"){dls={save:async({filename,data})=>{
 if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare){try{const f=new File([data],filename,{type:data.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}}
-const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();
-const tip=document.createElement("div");tip.className="toast";const l=document.createElement("a");l.href=u;l.download=filename;l.textContent="點此儲存 "+filename;const x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label","關閉");const done=()=>{tip.remove();URL.revokeObjectURL(u)};x.onclick=done;tip.append("若沒有自動下載：",l,x);document.body.append(tip);setTimeout(done,90000)}};return}try{dls=await claude.use("downloads")}catch(e){dls=null}if(!dls)$("dl").title="需在 Claude 內開啟才能下載"})();
+document.querySelectorAll(".toast").forEach(e=>e.remove());const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();
+const tip=document.createElement("div");tip.className="toast";const l=document.createElement("a");l.href=u;l.download=filename;l.textContent="點此儲存 "+filename;const x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label","關閉");const done=()=>{tip.remove();URL.revokeObjectURL(u)};x.onclick=done;tip.append("若沒有自動下載：",l,x);document.body.append(tip);setTimeout(done,30000)}};return}try{dls=await claude.use("downloads")}catch(e){dls=null}if(!dls)$("dl").title="需在 Claude 內開啟才能下載"})();
 </script></body></html>
