@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-LTstaYvWZjhcoMH2NX8aWcxFa+IvwBlIwn3CFJzr4AA='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-1pLqs0flziUs9/Ew2+iuQWinnFDwNzpGccmQcNGEVNY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>兆豐產物 資訊公開資料查詢</title>
 <style>
@@ -56,14 +56,14 @@ tr.new td{background:var(--hi)!important}
 th:first-child,td:first-child{position:sticky;left:0;z-index:1;background:var(--card)}
 th:first-child{background:var(--pri2)}
 .kpi{background:var(--card);border-left:4px solid var(--pri)}.kv{color:var(--pri)}
-.dock{box-shadow:0 -6px 20px rgba(20,30,60,.08)}
+.dock{box-shadow:0 -6px 20px rgba(20,30,60,.08);z-index:30}
 @media (max-width:520px){.chips{grid-template-columns:repeat(2,1fr)}h1{font-size:20px}.dock .in{gap:8px}.dock .row{flex:1;flex-wrap:nowrap}.dock .btn{flex:1}.msg{max-width:30%}}
 @media print{.tabs,.dock,.chips,.opts,.row,.ov{display:none!important}.card{box-shadow:none;break-inside:avoid}body{background:#fff}}
-.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:12px;font-size:13px;z-index:60;display:flex;gap:8px;align-items:center;max-width:92vw}.toast a{color:inherit;text-decoration:underline;word-break:break-all}.toast button{background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 38px 10px 14px;border-radius:12px;font-size:13px;line-height:1.5;z-index:60;max-width:92vw}.toast a{color:inherit;text-decoration:underline;word-break:break-all}.toast button{position:absolute;top:6px;right:8px;background:none;border:0;color:inherit;font-size:18px;cursor:pointer}
 </style></head><body>
 <div class="wrap">
 <h1>兆豐產物保險　資訊公開資料查詢</h1>
-<div class="sub">資料來源：金管會保險局「保險業公開資訊觀測站」</div><div class="tabs" role="tablist"><button class="tab on" id="t1" role="tab">業務概況</button><button class="tab" id="t2" role="tab">財務概況</button><button class="tab" id="t3" role="tab">近三年概況</button></div><div id="p1"><div class="note" style="margin:-6px 0 12px">業務概況：114／113／112 年度，金額單位為新臺幣元。</div>
+<div class="sub">資料來源：金管會保險局「保險業公開資訊觀測站」</div><div class="tabs" role="tablist"><button class="tab on" id="t1" role="tab">業務概況</button><button class="tab" id="t2" role="tab">財務概況</button><button class="tab" id="t3" role="tab">近三年概況</button><button class="tab" id="t4" role="tab">申訴評議</button></div><div id="p1"><div class="note" style="margin:-6px 0 12px">業務概況：114／113／112 年度，金額單位為新臺幣元。</div>
 
 <div class="card"><h2>114 年度整體概況</h2><div class="kpis" id="kpi"></div><div class="note">資料來源：產險業務概況表（RPT-07010801），兆豐產物 114 年度；金額為新臺幣元。與下方各險別「總計」逐項核對一致。</div></div>
 <div class="card"><h2>① 選擇險別</h2>
@@ -95,12 +95,21 @@ th:first-child{background:var(--pri2)}
 <div class="card" id="tcard"><h2>同項目逐年比較</h2><div class="sw"><table id="tt"></table></div><div class="note">變動：金額項目為成長率（%）；市場占有率與自留比率為百分點差（pp）。自留比率＝自留保費 ÷ 保費收入（含再保）。112 年度保險賠款偏高，主要來自健康保險（約 64.3 億元）。</div></div>
 <div class="card" id="ccard"><h2>折線圖</h2><div class="note" style="margin:0 0 8px">金額項目以億元顯示。</div><div id="tc"></div></div>
 </div>
+<div id="p4" hidden>
+<div class="card"><h2>申訴與評議案件統計（2023–2025 年）</h2><div class="note" style="margin:0 0 10px">資料來源：財團法人金融消費評議中心「個別業者申訴案件、申請評議案件統計」（年報）。各年度只列前 3 名爭議類型（名次並列時可能超過 3 項）；「—」表示該年度未進前 3 名，不代表 0 件。</div>
+<div class="row"><b>呈現方式：</b><button class="btn" id="dvt">表格</button><button class="btn" id="dvc">折線圖</button><button class="btn" id="dvb">表格＋折線圖</button></div>
+<div class="row" style="margin-top:12px"><b>選擇類別：</b><button class="btn" id="dall">全選</button><button class="btn" id="dnone">清除</button></div><div class="chips" id="dchips" style="margin-top:8px;max-height:none"></div><div class="opts" id="dopt" style="margin-top:12px"></div></div>
+<div class="card"><h2>各年度最多爭議類型</h2><div class="sw"><table id="dtop"></table></div></div>
+<div id="dtab"></div>
+<div class="card" id="dchart"><h2>折線圖</h2><div class="note" style="margin:0 0 8px">每條線代表一種爭議類型；某年度沒有點，表示該年度未進前 3 名。</div><div id="dc"></div></div>
+</div>
 </div>
 <div class="dock" id="dock1"><div class="in"><div class="msg" id="count"></div>
 <div class="row"><button class="btn pri" id="dl">下載 Word</button><button class="btn pri" id="dx">下載 Excel</button></div></div></div>
 
 <div class="dock" id="dock2" style="display:none"><div class="in"><div class="msg" id="fcount"></div><div class="row"><button class="btn pri" id="dl2">下載 Word</button><button class="btn pri" id="dx2">下載 Excel</button></div></div></div>
 <div class="dock" id="dock3" style="display:none"><div class="in"><div class="msg" id="tcount"></div><div class="row"><button class="btn pri" id="dl3">下載 Word</button><button class="btn pri" id="dx3">下載 Excel</button></div></div></div>
+<div class="dock" id="dock4" style="display:none"><div class="in"><div class="msg" id="dcount"></div><div class="row"><button class="btn pri" id="dl4">下載 Word</button><button class="btn pri" id="dx4">下載 Excel</button></div></div></div>
 <script>/*!
 
 JSZip v3.10.1 - A JavaScript class for generating and reading zip files
@@ -224,7 +233,7 @@ function tc(t,w,o={}){return'<w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/>'+(o
 function tbl(widths,rows){const bd=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="4" w:space="0" w:color="BFC8D9"/>').join('');
 return'<w:tbl><w:tblPr><w:tblW w:w="'+widths.reduce((a,b)=>a+b)+'" w:type="dxa"/><w:tblBorders>'+bd+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="50" w:type="dxa"/><w:left w:w="90" w:type="dxa"/><w:bottom w:w="50" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>'+widths.map(w=>'<w:gridCol w:w="'+w+'"/>').join('')+'</w:tblGrid>'+rows.join('')+'</w:tbl>'}
 function tr(cells,hdr){return'<w:tr><w:trPr><w:cantSplit/>'+(hdr?'<w:tblHeader/>':'')+'</w:trPr>'+cells.join('')+'</w:tr>'}
-function body(){if(curTab===2)return fbody();if(curTab===3)return tbody();const Y=ys(),S=[...sel].sort((a,b)=>a-b),W=9638,fw=Y.length>2?3400:4200,yw=Math.floor((W-fw)/Y.length),ws=[fw,...Y.map(()=>yw)];
+function body(){if(curTab===2)return fbody();if(curTab===3)return tbody();if(curTab===4)return dbody();const Y=ys(),S=[...sel].sort((a,b)=>a-b),W=9638,fw=Y.length>2?3400:4200,yw=Math.floor((W-fw)/Y.length),ws=[fw,...Y.map(()=>yw)];
 let x=para("兆豐產物保險　各險別資料",{st:"Title",s:40,b:1,c:"1F3864",af:60});
 x+=para("資料來源：金融監督管理委員會保險局「保險業公開資訊觀測站」　金額單位：新臺幣元",{s:18,c:"6B7488",af:40});
 x+=para("年度："+Y.map(y=>YEARS[y]).join("、")+"　　險別數："+S.length,{s:18,c:"6B7488",af:200});
@@ -272,10 +281,10 @@ XLSX.utils.book_append_sheet(wb,ovSheet(),"114年度整體概況");const arr=awa
 return blocks.length?await addCharts(arr,blocks,Yc.length,CT):new Blob([arr],{type:MIME})}
 async function addCharts(arr,blocks,ny,CT){const z=await JSZip.loadAsync(arr),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',R="http://schemas.openxmlformats.org/officeDocument/2006/relationships",
 NS='xmlns:c="http://schemas.openxmlformats.org/drawingml/2006/chart" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="'+R+'"',SN="'圖表資料'!",
-PAL=["1F77B4","FF7F0E","2CA02C","D62728","9467BD","8C564B","E377C2","7F7F7F","BCBD22","17BECF"],FMT={n:"#,##0",p:"0.0%",o:"0.00%",m:"0.00"};
+PAL=["1F77B4","FF7F0E","2CA02C","D62728","9467BD","8C564B","E377C2","7F7F7F","BCBD22","17BECF"],FMT={n:"#,##0",p:"0.0%",o:"0.00%",m:"0.00",i:"0"};
 const RL=(items)=>H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+items.map(([id,ty,t])=>'<Relationship Id="'+id+'" Type="'+R+'/'+ty+'" Target="'+t+'"/>').join("")+'</Relationships>';
 let anchors="",dr=[],ct="";
-blocks.forEach((b,k)=>{const LC="BCDEFG"[(b.ny||ny)-1];const hdr=b.top+2,ser=CT.map((ti,t)=>{const rw=b.top+3+t,col=PAL[t%10];
+blocks.forEach((b,k)=>{const LC="BCDEFG"[(b.ny||ny)-1];const hdr=b.top+2,ser=CT.slice(0,b.n).map((ti,t)=>{const rw=b.top+3+t,col=PAL[t%10];
 return'<c:ser><c:idx val="'+t+'"/><c:order val="'+t+'"/><c:tx><c:strRef><c:f>'+SN+'$A$'+rw+'</c:f></c:strRef></c:tx><c:spPr><a:ln w="28575" cap="rnd"><a:solidFill><a:srgbClr val="'+col+'"/></a:solidFill><a:round/></a:ln></c:spPr><c:marker><c:symbol val="circle"/><c:size val="6"/><c:spPr><a:solidFill><a:srgbClr val="'+col+'"/></a:solidFill></c:spPr></c:marker><c:cat><c:strRef><c:f>'+SN+'$B$'+hdr+':$'+LC+'$'+hdr+'</c:f></c:strRef></c:cat><c:val><c:numRef><c:f>'+SN+'$B$'+rw+':$'+LC+'$'+rw+'</c:f></c:numRef></c:val><c:smooth val="0"/></c:ser>'}).join("");
 z.file("xl/charts/chart"+(k+1)+".xml",H+'<c:chartSpace '+NS+'><c:chart><c:title><c:tx><c:rich><a:bodyPr/><a:p><a:r><a:t>'+X(b.r[0])+'</a:t></a:r></a:p></c:rich></c:tx><c:overlay val="0"/></c:title><c:autoTitleDeleted val="0"/><c:plotArea><c:layout/><c:lineChart><c:grouping val="standard"/><c:varyColors val="0"/>'+ser+'<c:marker val="1"/><c:axId val="111"/><c:axId val="222"/></c:lineChart><c:catAx><c:axId val="111"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="b"/><c:numFmt formatCode="General" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="low"/><c:crossAx val="222"/><c:crosses val="autoZero"/><c:auto val="1"/><c:lblAlgn val="ctr"/><c:lblOffset val="100"/><c:noMultiLvlLbl val="0"/></c:catAx><c:valAx><c:axId val="222"/><c:scaling><c:orientation val="minMax"/></c:scaling><c:delete val="0"/><c:axPos val="l"/><c:majorGridlines/><c:numFmt formatCode="'+FMT[b.r[2]]+'" sourceLinked="0"/><c:majorTickMark val="out"/><c:minorTickMark val="none"/><c:tickLblPos val="nextTo"/><c:crossAx val="111"/><c:crosses val="autoZero"/><c:crossBetween val="between"/></c:valAx></c:plotArea><c:legend><c:legendPos val="b"/><c:overlay val="0"/></c:legend><c:plotVisOnly val="1"/><c:dispBlanksAs val="gap"/></c:chart></c:chartSpace>');
 const c0=(b.ny||ny)+2;anchors+='<xdr:twoCellAnchor><xdr:from><xdr:col>'+c0+'</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>'+b.top+'</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>'+(c0+9)+'</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>'+(b.top+Math.max(20,b.n+3))+'</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:graphicFrame macro=""><xdr:nvGraphicFramePr><xdr:cNvPr id="'+(k+2)+'" name="Chart '+(k+1)+'"/><xdr:cNvGraphicFramePr/></xdr:nvGraphicFramePr><xdr:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/></xdr:xfrm><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/chart"><c:chart r:id="rId'+(k+1)+'"/></a:graphicData></a:graphic></xdr:graphicFrame><xdr:clientData/></xdr:twoCellAnchor>';
@@ -287,7 +296,7 @@ let c=await z.file("[Content_Types].xml").async("string");c=c.replace("</Types>"
 return z.generateAsync({type:"blob",mimeType:MIME})}
 let cnt=()=>{};
 function mk(set,key,text){const l=el("label","chip"+(set.has(key)?" on":"")),c=document.createElement("input");c.type="checkbox";c.checked=set.has(key);c.onchange=()=>{c.checked?set.add(key):set.delete(key);l.classList.toggle("on",c.checked);cnt()};l.append(c,el("span",null,text));return l}
-function openModal(){cfg.t=new Set(sel);const ov=el("div","ov"),m=el("div","mod"),bd=el("div","bd"),info=el("div","note");
+function openModal(){document.querySelectorAll(".toast").forEach(e=>e.remove());cfg.t=new Set(sel);const ov=el("div","ov"),m=el("div","mod"),bd=el("div","bd"),info=el("div","note");
 cnt=()=>{info.textContent="將附 "+(cfg.t.size?cfg.m.size:0)+" 張折線圖，每張 "+cfg.t.size+" 條線"};
 m.append(el("div","hd","Excel 下載設定"));
 bd.append(el("div","note","勾選要畫成折線圖的項目：每個項目一張圖，橫軸為年度，每條線代表一個險別。都不勾則不附圖表。"));
@@ -320,20 +329,21 @@ const selNames=()=>[...sel].sort((a,b)=>a-b).map(i=>DATA[i][0]),finNames=()=>[..
 const P100=v=>Math.round(v*1e4)/1e6;
 const NA="（年度更新，尚未公布）";
 const f2p=v=>v==null?"—":f2(v)+"%";
-function drawLine(title,cats,series,lf){lf=lf||f2;const W=640,Ht=300,L=62,R=16,T=14,B=30,w=el("div");w.style.marginBottom="18px";w.append(el("div","tname",title));
+function drawLine(title,cats,series,lf,int){lf=lf||f2;const W=640,Ht=300,L=62,R=16,T=14,B=30,w=el("div");w.style.marginBottom="18px";w.append(el("div","tname",title));
 const vals=[];series.forEach(s=>s.v.forEach(v=>{if(v!=null)vals.push(v)}));
 if(!vals.length){w.append(el("div","note","沒有資料"));return w}
 const svg=svgEl("svg",{viewBox:"0 0 "+W+" "+Ht,width:"100%"});svg.style.display="block";
 let lo=Math.min(...vals),hi=Math.max(...vals);if(lo>0)lo=0;if(hi<0)hi=0;if(hi===lo)hi=lo+1;const pad=(hi-lo)*.06;if(hi>0)hi+=pad;if(lo<0)lo-=pad;
-const sp=hi-lo,tf=v=>Math.abs(v)>=1000?Math.round(v).toLocaleString("en-US"):v.toFixed(sp<5?2:sp<50?1:0);
+if(int){const raw=Math.max(1,Math.ceil(hi/4)),ns=[1,2,5,10,20,25,50,100,200,500].find(s=>s>=raw)||raw;hi=ns*4;lo=0}
+const sp=hi-lo,tf=v=>int?String(Math.round(v)):Math.abs(v)>=1000?Math.round(v).toLocaleString("en-US"):v.toFixed(sp<5?2:sp<50?1:0);
 const px=j=>cats.length===1?L+(W-L-R)/2:L+(W-L-R)*j/(cats.length-1),py=v=>T+(Ht-T-B)*(1-(v-lo)/(hi-lo));
 for(let k=0;k<=4;k++){const v=lo+sp*k/4,y=py(v);svg.append(svgEl("line",{x1:L,x2:W-R,y1:y,y2:y,style:"stroke:var(--line)"}));const t=svgEl("text",{x:L-6,y:y+4,"text-anchor":"end","font-size":11,style:"fill:var(--mut)"});t.textContent=tf(v);svg.append(t)}
 cats.forEach((c,j)=>{const t=svgEl("text",{x:px(j),y:Ht-8,"text-anchor":"middle","font-size":11,style:"fill:var(--mut)"});t.textContent=c;svg.append(t)});
 series.forEach((s,n)=>{const col=PAL[n%PAL.length];let d="",first=1;s.v.forEach((v,j)=>{if(v==null){first=1;return}d+=(first?"M":"L")+px(j)+","+py(v);first=0});
 svg.append(svgEl("path",{d,fill:"none",stroke:col,"stroke-width":2.2,"stroke-linejoin":"round"}));
 s.v.forEach((v,j)=>{if(v!=null){const c=svgEl("circle",{cx:px(j),cy:py(v),r:3.8,fill:col}),tt=svgEl("title",{});tt.textContent=s.n+" "+cats[j]+"："+lf(v);c.append(tt);svg.append(c);
-const lb=svgEl("text",{x:px(j),y:py(v)-8,"text-anchor":"middle","font-size":10.5,style:"fill:var(--ink)"});lb.textContent=lf(v);svg.append(lb)}})});
-w.append(svg);return w}
+const lb=svgEl("text",{x:px(j),y:py(v)-8,"text-anchor":"middle","font-size":10.5,style:"fill:var(--ink)"});lb.textContent=lf(v);if(series.length===1)svg.append(lb)}})});
+if(series.length>1){const leg=el("div","row");leg.style.cssText="gap:4px 12px;margin-top:6px;font-size:12px";series.forEach((s,n)=>{const li=el("span"),sw=el("span");li.style.cssText="display:inline-flex;align-items:center;gap:5px";sw.style.cssText="width:12px;height:3px;background:"+PAL[n%PAL.length]+";display:inline-block";li.append(sw,document.createTextNode(s.n));leg.append(li)});w.append(svg,leg)}else w.append(svg);return w}
 function tbl2(id,head,rows){const t=$(id);t.replaceChildren();const h=el("tr");head.forEach(x=>h.append(el("th",null,x)));t.append(h);rows.forEach(r=>{const tr=el("tr");r.forEach((x,k)=>{const td=el("td",null,x);if(k>0&&String(x).startsWith("-"))td.className="neg";tr.append(td)});t.append(tr)})}
 function buildFChips(){const host=$("fchips");host.replaceChildren();["業務指標","獲利能力指標","整體營運指標"].forEach(g=>{const w=el("div");w.append(el("div","note",g));const gr=el("div","chips");gr.style.maxHeight="none";
 FI.forEach((f,i)=>{if(f[1]!==g)return;const l=el("label","chip"+(fsel.has(i)?" on":"")),c=document.createElement("input");c.type="checkbox";c.checked=fsel.has(i);c.onchange=()=>{c.checked?fsel.add(i):fsel.delete(i);l.classList.toggle("on",c.checked);fin()};l.append(c,el("span",null,f[0]));gr.append(l)});w.append(gr);host.append(w)})}
@@ -421,13 +431,53 @@ const blocks=[];if(topt.c&&idx.length){const G=[];idx.forEach(i=>{const top=G.le
 const wg=XLSX.utils.aoa_to_sheet(G);blocks.forEach(b=>["B","C","D"].forEach(L=>{const c=wg[L+(b.top+3)];if(c)c.z=b.r[2]==="m"?"0.00":"0.00%"}));wg["!cols"]=[{wch:30},{wch:12},{wch:12},{wch:12}];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
 const arr=await XLSX.write(wb,{bookType:"xlsx",type:"array"});return blocks.length?await addCharts(arr,blocks,3,[0]):new Blob([arr],{type:MIME})}
 fdl("dl3","下載 Word",()=>fname(trNames(),"docx"),makeDocx);fdl("dx3","下載 Excel",()=>fname(trNames(),"xlsx"),makeTrendXlsx);
-const HS={1:"business",2:"finance",3:"trend"};
-function setTab(n){curTab=n;[1,2,3].forEach(k=>{$("p"+k).hidden=n!==k;$("dock"+k).style.display=n===k?"":"none";$("t"+k).classList.toggle("on",n===k);$("t"+k).setAttribute("aria-selected",n===k)});if(n===2)fin();if(n===3)trend();if(location.hash!=="#"+HS[n])location.hash=HS[n];window.scrollTo(0,0)}
-$("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);
-window.addEventListener("hashchange",()=>{const n=({"#finance":2,"#trend":3})[location.hash]||1;if(n!==curTab)setTab(n)});
-opts();render();setTab(({"#finance":2,"#trend":3})[location.hash]||1);
+const DY=["2023","2024","2025"];
+const DRAW={"申訴案件－理賠":{2023:[["遲延給付",284],["理賠金額認定",80],["承保範圍",62]],2024:[["理賠金額認定",23],["承保範圍",22],["遲延給付",9]],2025:[["承保範圍",24],["理賠金額認定",19],["遲延給付",10]]},
+"申訴案件－非理賠":{2023:[["拒絕承保、解除或終止契約",14],["保單效力",5],["業務招攬爭議",3]],2024:[["續保爭議",3],["未遵循服務規範",2],["未到期保費之返還",2],["費率爭議--其他",2]],2025:[["續保爭議",3],["未遵循服務規範",3],["費率爭議--未依規定收取保費",1],["業務招攬爭議",1]]},
+"評議案件－理賠":{2023:[["條款解釋爭議",14],["承保範圍",14],["遲延給付",10]],2024:[["承保範圍",5],["必要性醫療",3],["失能等級認定",3]],2025:[["承保範圍",14],["理賠金額認定",3],["汽車交通事故認定",2],["時效爭議",2],["事故發生原因認定",2]]},
+"評議案件－非理賠":{2023:[["拒絕承保、解除或終止契約",5],["保單效力",3]],2024:[["續保爭議",1],["業務招攬爭議",1],["拒絕承保、解除或終止契約",1]],2025:[["續保爭議",1],["業務招攬爭議",1],["未遵循服務規範",1]]}};
+const DS=Object.keys(DRAW).map(g=>{const m=new Map();DY.forEach((y,j)=>DRAW[g][y].forEach(([n,c])=>{if(!m.has(n))m.set(n,[null,null,null]);m.get(n)[j]=c}));
+const sm=v=>v.reduce((s,x)=>s+(x||0),0);return{g,types:[...m].map(([n,v])=>({n,v})).sort((a,b)=>sm(b.v)-sm(a.v)||a.n.localeCompare(b.n))}});
+const dsel=new Set([0,1,2,3]),dopt={c:1};let dview="b",dBuilt=0;
+const dtopOf=(g,j)=>{const a=DRAW[g][DY[j]],mx=Math.max(...a.map(x=>x[1]));return a.filter(x=>x[1]===mx).map(x=>x[0]).join("、")+"（"+mx+"）"};
+const dn=v=>v==null?"—":String(v),dNames=()=>[...dsel].sort((a,b)=>a-b).map(i=>DS[i].g);
+function mkT(head,rows){const t=el("table"),h=el("tr");head.forEach(x=>h.append(el("th",null,x)));t.append(h);rows.forEach(r=>{const tr=el("tr");r.forEach(x=>tr.append(el("td",null,x)));t.append(tr)});return t}
+function dispute(){if(!dBuilt){dBuilt=1;
+const host=$("dchips");const mk=()=>{host.replaceChildren();DS.forEach((s,i)=>{const l=el("label","chip"+(dsel.has(i)?" on":"")),c=document.createElement("input");c.type="checkbox";c.checked=dsel.has(i);c.onchange=()=>{c.checked?dsel.add(i):dsel.delete(i);l.classList.toggle("on",c.checked);dispute()};l.append(c,el("span",null,s.g));host.append(l)})};mk();
+const o=$("dopt");o.append(el("b",null,"選項："));{const l=el("label"),c=document.createElement("input");c.type="checkbox";c.checked=true;c.onchange=()=>{dopt.c=c.checked?1:0};l.append(c,el("span",null,"Excel 附折線圖"));o.append(l)}
+$("dall").onclick=()=>{DS.forEach((_,i)=>dsel.add(i));mk();dispute()};$("dnone").onclick=()=>{dsel.clear();mk();dispute()};
+[["dvt","t"],["dvc","c"],["dvb","b"]].forEach(([id,v])=>{$(id).onclick=()=>{dview=v;dispute()}})}
+[["dvt","t"],["dvc","c"],["dvb","b"]].forEach(([id,v])=>$(id).classList.toggle("pri",dview===v));
+const idx=[...dsel].sort((a,b)=>a-b);$("dcount").textContent="已選 "+idx.length+" 個類別";$("dl4").disabled=$("dx4").disabled=!idx.length;
+const top=$("dtop");top.replaceChildren();const tt=mkT(["類別",...DY.map(y=>y+"年")],DS.map(s=>[s.g,...DY.map((y,j)=>dtopOf(s.g,j))]));top.append(...tt.children);
+$("dtab").hidden=dview==="c";$("dchart").hidden=dview==="t";
+const tb=$("dtab");tb.replaceChildren();
+idx.forEach(i=>{const s=DS[i],c=el("div","card"),w=el("div","sw");c.append(el("h2",null,s.g));w.append(mkT(["爭議類型",...DY.map(y=>y+"年（件）")],s.types.map(t=>[t.n,...t.v.map(dn)])));c.append(w);tb.append(c)});
+const dc=$("dc");dc.replaceChildren();if(!idx.length)dc.append(el("div","note","請先勾選類別"));
+idx.forEach(i=>dc.append(drawLine(DS[i].g+"（件數）",DY.map(y=>y+"年"),DS[i].types.map(t=>({n:t.n,v:t.v})),v=>String(v),true)))}
+function dbody(){const idx=[...dsel].sort((a,b)=>a-b),w=[4640,1666,1666,1666],H1={st:"Heading1",b:1,s:28,c:"1F3864",keep:1,bf:200};
+const hd=h=>tr(h.map((t,k)=>tc(t,w[k],{sh:"1F3864",c:"FFFFFF",b:1,al:k?"right":null})),1),row=r=>tr(r.map((t,k)=>tc(t,w[k],{al:k?"right":null})));
+let x=para("兆豐產物保險　申訴與評議案件統計",{st:"Title",s:40,b:1,c:"1F3864",af:60});
+x+=para("2023–2025 年（年報）　資料來源：財團法人金融消費評議中心「個別業者申訴案件、申請評議案件統計」",{s:18,c:"6B7488",af:200});
+x+=para("各年度最多爭議類型",H1)+tbl([2400,2412,2413,2413],[tr(["類別",...DY.map(y=>y+"年")].map((t,k)=>tc(t,[2400,2412,2413,2413][k],{sh:"1F3864",c:"FFFFFF",b:1})),1),...DS.map(s=>tr([s.g,...DY.map((y,j)=>dtopOf(s.g,j))].map((t,k)=>tc(t,[2400,2412,2413,2413][k]))))]);
+idx.forEach(i=>{const s=DS[i];x+=para(s.g,{st:"Heading2",b:1,s:24,c:"1F4E9C",keep:1,bf:200,af:60})+tbl(w,[hd(["爭議類型",...DY.map(y=>y+"年（件）")]),...s.types.map(t=>row([t.n,...t.v.map(dn)]))])});
+x+=para("各年度僅列前 3 名爭議類型（名次並列時可能超過 3 項）。「—」表示該年度未進前 3 名，不代表 0 件，因此各類型件數不能加總為全年總件數。",{s:16,c:"6B7488",bf:160});return x}
+async function makeDisputeXlsx(){const idx=[...dsel].sort((a,b)=>a-b),A=[["案件類別","爭議類型",...DY.map(y=>y+"年")]];
+idx.forEach(i=>DS[i].types.forEach(t=>A.push([DS[i].g,t.n,...t.v])));
+const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=[{wch:18},{wch:34},{wch:10},{wch:10},{wch:10}];ws["!autofilter"]={ref:"A1:E"+A.length};
+const N=XLSX.utils.aoa_to_sheet([["資料說明"],["資料來源：財團法人金融消費評議中心「個別業者申訴案件、申請評議案件統計」（年報），兆豐產物，2023–2025 年"],["各年度僅列前 3 名爭議類型（名次並列時可能超過 3 項）"],["空白表示該年度未進前 3 名，不代表 0 件；各類型件數不能加總為全年總件數"]]);N["!cols"]=[{wch:90}];
+const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"爭議統計");XLSX.utils.book_append_sheet(wb,N,"資料說明");
+const blocks=[];if(dopt.c&&idx.length){const G=[];idx.forEach(i=>{const s=DS[i],top=G.length;G.push([s.g+"（件數）"]);G.push(["",...DY.map(y=>y+"年")]);s.types.forEach(t=>G.push([t.n,...t.v]));blocks.push({r:[s.g+"（件數）","x","i"],top,n:s.types.length,ny:3});const used=s.types.length+3;for(let k=0;k<Math.max(0,22-used)+1;k++)G.push([])});
+const wg=XLSX.utils.aoa_to_sheet(G);wg["!cols"]=[{wch:34},{wch:10},{wch:10},{wch:10}];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
+const arr=await XLSX.write(wb,{bookType:"xlsx",type:"array"});return blocks.length?await addCharts(arr,blocks,3,Array.from({length:12},(_,k)=>k)):new Blob([arr],{type:MIME})}
+fdl("dl4","下載 Word",()=>fname(dNames(),"docx"),makeDocx);fdl("dx4","下載 Excel",()=>fname(dNames(),"xlsx"),makeDisputeXlsx);
+const HS={1:"business",2:"finance",3:"trend",4:"dispute"};
+function setTab(n){curTab=n;[1,2,3,4].forEach(k=>{$("p"+k).hidden=n!==k;$("dock"+k).style.display=n===k?"":"none";$("t"+k).classList.toggle("on",n===k);$("t"+k).setAttribute("aria-selected",n===k)});if(n===2)fin();if(n===3)trend();if(n===4)dispute();if(location.hash!=="#"+HS[n])location.hash=HS[n];window.scrollTo(0,0)}
+$("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);$("t4").onclick=()=>setTab(4);
+window.addEventListener("hashchange",()=>{const n=({"#finance":2,"#trend":3,"#dispute":4})[location.hash]||1;if(n!==curTab)setTab(n)});
+opts();render();setTab(({"#finance":2,"#trend":3,"#dispute":4})[location.hash]||1);
 (async()=>{if(typeof claude==="undefined"){dls={save:async({filename,data})=>{
 if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)&&navigator.canShare){try{const f=new File([data],filename,{type:data.type});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e&&e.name==="AbortError")return}}
 document.querySelectorAll(".toast").forEach(e=>e.remove());const u=URL.createObjectURL(data),a=document.createElement("a");a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();
-const tip=document.createElement("div");tip.className="toast";const l=document.createElement("a");l.href=u;l.download=filename;l.textContent="點此儲存 "+filename;const x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label","關閉");const done=()=>{tip.remove();URL.revokeObjectURL(u)};x.onclick=done;tip.append("若沒有自動下載：",l,x);document.body.append(tip);setTimeout(done,30000)}};return}try{dls=await claude.use("downloads")}catch(e){dls=null}if(!dls)$("dl").title="需在 Claude 內開啟才能下載"})();
+const tip=document.createElement("div");tip.className="toast";const l=document.createElement("a");l.href=u;l.download=filename;l.textContent="點此儲存 "+filename;const x=document.createElement("button");x.textContent="×";x.setAttribute("aria-label","關閉");const done=()=>{tip.remove();URL.revokeObjectURL(u)};x.onclick=done;tip.append("若沒有自動下載：",l,x);document.body.append(tip);setTimeout(done,20000)}};return}try{dls=await claude.use("downloads")}catch(e){dls=null}if(!dls)$("dl").title="需在 Claude 內開啟才能下載"})();
 </script></body></html>
