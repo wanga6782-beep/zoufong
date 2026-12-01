@@ -2,7 +2,7 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-1pLqs0flziUs9/Ew2+iuQWinnFDwNzpGccmQcNGEVNY='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rMfkFFWoB2W1/Zx+4bgHim0WC7vKRVrq6FTeZclH1Z4=' 'sha256-ifRk0jZR5AzqafQRnYKTX6nFOTytDZ+14X2VsaaseJI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow">
 <title>兆豐產物 資訊公開資料查詢</title>
 <style>
@@ -99,7 +99,7 @@ th:first-child{background:var(--pri2)}
 <div class="card"><h2>申訴與評議案件統計（2023–2025 年）</h2><div class="note" style="margin:0 0 10px">資料來源：財團法人金融消費評議中心「個別業者申訴案件、申請評議案件統計」（年報）。各年度只列前 3 名爭議類型（名次並列時可能超過 3 項）；「—」表示該年度未進前 3 名，不代表 0 件。</div>
 <div class="row"><b>呈現方式：</b><button class="btn" id="dvt">表格</button><button class="btn" id="dvc">折線圖</button><button class="btn" id="dvb">表格＋折線圖</button></div>
 <div class="row" style="margin-top:12px"><b>選擇類別：</b><button class="btn" id="dall">全選</button><button class="btn" id="dnone">清除</button></div><div class="chips" id="dchips" style="margin-top:8px;max-height:none"></div><div class="opts" id="dopt" style="margin-top:12px"></div></div>
-<div class="card"><h2>各年度最多爭議類型</h2><div class="sw"><table id="dtop"></table></div></div>
+<div class="card"><h2>各年度最多爭議類型</h2><div id="dtopt" class="sw"><table id="dtop"></table></div><div id="dtopc" style="margin-top:14px"></div><div class="note">圖表為各類別「當年最多的一項」件數，爭議類型名稱見上表。</div></div>
 <div id="dtab"></div>
 <div class="card" id="dchart"><h2>折線圖</h2><div class="note" style="margin:0 0 8px">每條線代表一種爭議類型；某年度沒有點，表示該年度未進前 3 名。</div><div id="dc"></div></div>
 </div>
@@ -250,10 +250,10 @@ return x}
 const STY='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr>'+FONT+'<w:sz w:val="20"/><w:lang w:val="en-US" w:eastAsia="zh-TW"/></w:rPr></w:rPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/></w:style><w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style><w:style w:type="paragraph" w:styleId="Heading2"><w:name w:val="heading 2"/><w:basedOn w:val="Normal"/><w:pPr><w:outlineLvl w:val="1"/></w:pPr></w:style></w:styles>';
 const FOOT='<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="6B7488"/></w:rPr><w:t xml:space="preserve">第 </w:t></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:instrText>PAGE</w:instrText></w:r><w:r><w:rPr><w:sz w:val="16"/></w:rPr><w:fldChar w:fldCharType="end"/></w:r><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="6B7488"/></w:rPr><w:t xml:space="preserve"> 頁</w:t></w:r></w:p></w:ftr>';
 async function makeDocx(){const z=new JSZip(),H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-z.file("[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>');
+z.file("[Content_Types].xml",H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/footer1.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml"/></Types>');
 z.file("_rels/.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
-z.file("word/_rels/document.xml.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/></Relationships>');
-z.file("word/styles.xml",STY);z.file("word/footer1.xml",H+FOOT);
+z.file("word/_rels/document.xml.rels",H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>'+(DIMG?'<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/chart1.png"/>':'')+'</Relationships>');
+if(DIMG)z.file("word/media/chart1.png",DIMG.data);z.file("word/styles.xml",STY);z.file("word/footer1.xml",H+FOOT);
 z.file("word/document.xml",H+'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><w:body>'+body()+'<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>');
 return z.generateAsync({type:"blob"})}
 let dls=null;
@@ -441,6 +441,17 @@ const sm=v=>v.reduce((s,x)=>s+(x||0),0);return{g,types:[...m].map(([n,v])=>({n,v
 const dsel=new Set([0,1,2,3]),dopt={c:1};let dview="b",dBuilt=0;
 const dtopOf=(g,j)=>{const a=DRAW[g][DY[j]],mx=Math.max(...a.map(x=>x[1]));return a.filter(x=>x[1]===mx).map(x=>x[0]).join("、")+"（"+mx+"）"};
 const dn=v=>v==null?"—":String(v),dNames=()=>[...dsel].sort((a,b)=>a-b).map(i=>DS[i].g);
+let DIMG=null;
+const topCount=(g,j)=>Math.max(...DRAW[g][DY[j]].map(x=>x[1]));
+const imgPara=(cx,cy)=>'<w:p><w:pPr><w:spacing w:before="120" w:after="120"/><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent cx="'+cx+'" cy="'+cy+'"/><wp:docPr id="1" name="Chart 1" descr="各年度最多爭議類型件數折線圖"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="chart1.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rId3"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="'+cx+'" cy="'+cy+'"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+async function topChartPng(){try{const cats=DY.map(y=>y+"年"),ser=DS.map(s=>({n:s.g,v:DY.map((y,j)=>topCount(s.g,j))}));
+const w=drawLine("各年度最多爭議類型件數",cats,ser,v=>String(v),true),svg=w.querySelector("svg");svg.setAttribute("width","640");svg.setAttribute("height","300");
+const str=new XMLSerializer().serializeToString(svg).replace(/var\(--line\)/g,"#d0d7e5").replace(/var\(--mut\)/g,"#6b7488").replace(/var\(--ink\)/g,"#1b2437");
+const img=new Image();await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(str)});
+const W=1280,H=700,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(img,0,0,W,600);
+g.font="26px sans-serif";g.textBaseline="middle";let x=40,y=630;
+ser.forEach((s,n)=>{const tw=g.measureText(s.n).width;if(x+tw+70>W-20){x=40;y+=42}g.fillStyle=PAL[n%PAL.length];g.fillRect(x,y-3,40,6);g.fillStyle="#1b2437";g.fillText(s.n,x+50,y);x+=tw+90});
+const blob=await new Promise(r=>cv.toBlob(r,"image/png"));return{data:new Uint8Array(await blob.arrayBuffer()),w:W,h:H}}catch(e){return null}}
 function mkT(head,rows){const t=el("table"),h=el("tr");head.forEach(x=>h.append(el("th",null,x)));t.append(h);rows.forEach(r=>{const tr=el("tr");r.forEach(x=>tr.append(el("td",null,x)));t.append(tr)});return t}
 function dispute(){if(!dBuilt){dBuilt=1;
 const host=$("dchips");const mk=()=>{host.replaceChildren();DS.forEach((s,i)=>{const l=el("label","chip"+(dsel.has(i)?" on":"")),c=document.createElement("input");c.type="checkbox";c.checked=dsel.has(i);c.onchange=()=>{c.checked?dsel.add(i):dsel.delete(i);l.classList.toggle("on",c.checked);dispute()};l.append(c,el("span",null,s.g));host.append(l)})};mk();
@@ -450,6 +461,7 @@ $("dall").onclick=()=>{DS.forEach((_,i)=>dsel.add(i));mk();dispute()};$("dnone")
 [["dvt","t"],["dvc","c"],["dvb","b"]].forEach(([id,v])=>$(id).classList.toggle("pri",dview===v));
 const idx=[...dsel].sort((a,b)=>a-b);$("dcount").textContent="已選 "+idx.length+" 個類別";$("dl4").disabled=$("dx4").disabled=!idx.length;
 const top=$("dtop");top.replaceChildren();const tt=mkT(["類別",...DY.map(y=>y+"年")],DS.map(s=>[s.g,...DY.map((y,j)=>dtopOf(s.g,j))]));top.append(...tt.children);
+const tc4=$("dtopc");tc4.replaceChildren();tc4.append(drawLine("各年度最多爭議類型件數",DY.map(y=>y+"年"),DS.map(s=>({n:s.g,v:DY.map((y,j)=>topCount(s.g,j))})),v=>String(v),true));$("dtopt").hidden=dview==="c";tc4.hidden=dview==="t";
 $("dtab").hidden=dview==="c";$("dchart").hidden=dview==="t";
 const tb=$("dtab");tb.replaceChildren();
 idx.forEach(i=>{const s=DS[i],c=el("div","card"),w=el("div","sw");c.append(el("h2",null,s.g));w.append(mkT(["爭議類型",...DY.map(y=>y+"年（件）")],s.types.map(t=>[t.n,...t.v.map(dn)])));c.append(w);tb.append(c)});
@@ -460,6 +472,7 @@ const hd=h=>tr(h.map((t,k)=>tc(t,w[k],{sh:"1F3864",c:"FFFFFF",b:1,al:k?"right":n
 let x=para("兆豐產物保險　申訴與評議案件統計",{st:"Title",s:40,b:1,c:"1F3864",af:60});
 x+=para("2023–2025 年（年報）　資料來源：財團法人金融消費評議中心「個別業者申訴案件、申請評議案件統計」",{s:18,c:"6B7488",af:200});
 x+=para("各年度最多爭議類型",H1)+tbl([2400,2412,2413,2413],[tr(["類別",...DY.map(y=>y+"年")].map((t,k)=>tc(t,[2400,2412,2413,2413][k],{sh:"1F3864",c:"FFFFFF",b:1})),1),...DS.map(s=>tr([s.g,...DY.map((y,j)=>dtopOf(s.g,j))].map((t,k)=>tc(t,[2400,2412,2413,2413][k]))))]);
+if(DIMG)x+=imgPara(5800000,Math.round(5800000*DIMG.h/DIMG.w));
 idx.forEach(i=>{const s=DS[i];x+=para(s.g,{st:"Heading2",b:1,s:24,c:"1F4E9C",keep:1,bf:200,af:60})+tbl(w,[hd(["爭議類型",...DY.map(y=>y+"年（件）")]),...s.types.map(t=>row([t.n,...t.v.map(dn)]))])});
 x+=para("各年度僅列前 3 名爭議類型（名次並列時可能超過 3 項）。「—」表示該年度未進前 3 名，不代表 0 件，因此各類型件數不能加總為全年總件數。",{s:16,c:"6B7488",bf:160});return x}
 async function makeDisputeXlsx(){const idx=[...dsel].sort((a,b)=>a-b),A=[["案件類別","爭議類型",...DY.map(y=>y+"年")]];
@@ -467,10 +480,12 @@ idx.forEach(i=>DS[i].types.forEach(t=>A.push([DS[i].g,t.n,...t.v])));
 const ws=XLSX.utils.aoa_to_sheet(A);ws["!cols"]=[{wch:18},{wch:34},{wch:10},{wch:10},{wch:10}];ws["!autofilter"]={ref:"A1:E"+A.length};
 const N=XLSX.utils.aoa_to_sheet([["資料說明"],["資料來源：財團法人金融消費評議中心「個別業者申訴案件、申請評議案件統計」（年報），兆豐產物，2023–2025 年"],["各年度僅列前 3 名爭議類型（名次並列時可能超過 3 項）"],["空白表示該年度未進前 3 名，不代表 0 件；各類型件數不能加總為全年總件數"]]);N["!cols"]=[{wch:90}];
 const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"爭議統計");XLSX.utils.book_append_sheet(wb,N,"資料說明");
-const blocks=[];if(dopt.c&&idx.length){const G=[];idx.forEach(i=>{const s=DS[i],top=G.length;G.push([s.g+"（件數）"]);G.push(["",...DY.map(y=>y+"年")]);s.types.forEach(t=>G.push([t.n,...t.v]));blocks.push({r:[s.g+"（件數）","x","i"],top,n:s.types.length,ny:3});const used=s.types.length+3;for(let k=0;k<Math.max(0,22-used)+1;k++)G.push([])});
+const blocks=[];if(dopt.c&&idx.length){const G=[];{const top=G.length;G.push(["各年度最多爭議類型（件數）"]);G.push(["",...DY.map(y=>y+"年")]);DS.forEach(s=>G.push([s.g,...DY.map((y,j)=>topCount(s.g,j))]));blocks.push({r:["各年度最多爭議類型（件數）","x","i"],top,n:DS.length,ny:3});const used=DS.length+3;for(let k=0;k<Math.max(0,22-used)+1;k++)G.push([])}
+idx.forEach(i=>{const s=DS[i],top=G.length;G.push([s.g+"（件數）"]);G.push(["",...DY.map(y=>y+"年")]);s.types.forEach(t=>G.push([t.n,...t.v]));blocks.push({r:[s.g+"（件數）","x","i"],top,n:s.types.length,ny:3});const used=s.types.length+3;for(let k=0;k<Math.max(0,22-used)+1;k++)G.push([])});
 const wg=XLSX.utils.aoa_to_sheet(G);wg["!cols"]=[{wch:34},{wch:10},{wch:10},{wch:10}];XLSX.utils.book_append_sheet(wb,wg,"圖表資料")}
+{const wt=XLSX.utils.aoa_to_sheet([["類別",...DY.map(y=>y+"年")],...DS.map(s=>[s.g,...DY.map((y,j)=>dtopOf(s.g,j))])]);wt["!cols"]=[{wch:18},{wch:44},{wch:44},{wch:44}];XLSX.utils.book_append_sheet(wb,wt,"各年度最多爭議類型")}
 const arr=await XLSX.write(wb,{bookType:"xlsx",type:"array"});return blocks.length?await addCharts(arr,blocks,3,Array.from({length:12},(_,k)=>k)):new Blob([arr],{type:MIME})}
-fdl("dl4","下載 Word",()=>fname(dNames(),"docx"),makeDocx);fdl("dx4","下載 Excel",()=>fname(dNames(),"xlsx"),makeDisputeXlsx);
+fdl("dl4","下載 Word",()=>fname(dNames(),"docx"),async()=>{DIMG=await topChartPng();try{return await makeDocx()}finally{DIMG=null}});fdl("dx4","下載 Excel",()=>fname(dNames(),"xlsx"),makeDisputeXlsx);
 const HS={1:"business",2:"finance",3:"trend",4:"dispute"};
 function setTab(n){curTab=n;[1,2,3,4].forEach(k=>{$("p"+k).hidden=n!==k;$("dock"+k).style.display=n===k?"":"none";$("t"+k).classList.toggle("on",n===k);$("t"+k).setAttribute("aria-selected",n===k)});if(n===2)fin();if(n===3)trend();if(n===4)dispute();if(location.hash!=="#"+HS[n])location.hash=HS[n];window.scrollTo(0,0)}
 $("t1").onclick=()=>setTab(1);$("t2").onclick=()=>setTab(2);$("t3").onclick=()=>setTab(3);$("t4").onclick=()=>setTab(4);
